@@ -1,0 +1,13 @@
+[Bb]in/
+[Oo]bj/
+node_modules/
+dist/
+build/
+appsettings.json
+appsettings.Development.json
+.env
+.env.local
+.vs/
+.vscode/
+*.user
+.DS_Store
