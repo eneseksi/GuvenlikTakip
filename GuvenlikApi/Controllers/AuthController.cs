@@ -4,6 +4,8 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
+using Microsoft.AspNetCore.Authorization;
+
 
 [ApiController]
 [Route("api/[controller]")]
@@ -20,6 +22,7 @@ public class AuthController : ControllerBase
         }
 
     [HttpPost("kayit")]
+    [Authorize(Roles = "Yonetici")]
     public async Task<IActionResult> Kayit(KayitDto dto)
     {
         // 1. Kullanıcı adı zaten var mı kontrol et

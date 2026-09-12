@@ -6,10 +6,13 @@ import GorevSayfasi from "./pages/GorevSayfasi";
 import GirisSayfasi from "./pages/GirisSayfasi";
 import KorumaliRota from "./pages/KorumaliRota";
 import RaporSayfasi from "./pages/RaporSayfasi";
+import KullanicilarSayfasi from "./pages/KullanicilarSayfasi";
+
 
 function App() {
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
+  const rol = localStorage.getItem("rol");
 
   const cikisYap = () => {
     localStorage.removeItem("token");
@@ -28,6 +31,12 @@ function App() {
           {" | "}
           <Link to="/gorevler">Gorevler</Link>
           {" | "}
+          {rol === "Yonetici" && (
+  <>
+    {" | "}
+    <Link to="/kullanicilar">Kullanıcılar</Link>
+  </>
+)}
           <button onClick={cikisYap}>Çıkış</button>
         </nav>
       )}
@@ -74,6 +83,14 @@ function App() {
             </KorumaliRota>
           }
         />
+        <Route 
+        path="/kullanicilar" 
+        element={
+         <KorumaliRota>
+            <KullanicilarSayfasi />
+          </KorumaliRota>
+        } />
+        
         <Route path="/giris" element={<GirisSayfasi />} />
       </Routes>
     </div>
