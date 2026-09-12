@@ -48,6 +48,32 @@ public class AuthController : ControllerBase
 
         return Ok("Kayıt başarılı");
     }
+    [HttpGet("kullanicilar")]
+[Authorize(Roles = "Yonetici")]
+public async Task<IActionResult> Kullanicilar()
+{
+    var kullanicilar = await _db.Kullanicilar
+        .Select(k => new
+        {
+            k.Id,
+            k.KullaniciAdi,
+            k.Rol
+        })
+        .ToListAsync();
+
+    return Ok(kullanicilar);
+}
+[HttpDelete("kullanici/{id}")]
+[Authorize(Roles = "Yonetici")]
+public async Task<IActionResult> KullaniciSil(int id)
+{
+    var kullanici = await _db.Kullanicilar.FindAsync(id);
+    if (kullanici == null) return NotFound("Kullanıcı bulunamadı");
+
+    _db.Kullanicilar.Remove(kullanici);
+    await _db.SaveChangesAsync();
+    return Ok("Kullanıcı silindi");
+}
 [HttpPost("giris")]
 public async Task<IActionResult> Giris(GirisDto dto)
 {
